@@ -262,7 +262,7 @@
     <footer>Swipe the sheet sideways on iPhone · auto-refreshes every minute while open.</footer>
   </main>
   <script>
-    const aliases = { MASS:['MASS','UMASS'], CONN:['CONN','UCONN'], NW:['NW','NU'], PITT:['PITT','PIT'], BSU:['BSU','BOIS'], SCAR:['SCAR','SC'], MIZZ:['MIZZ','MIZ'], OKLA:['OKLA','OU'], ALA:['ALA','BAMA'], MSST:['MSST'], TENN:['TENN'], ORE:['ORE'], TXAM:['TXAM','TAMU','TA&M'], BUFF:['BUFF'], CHAR:['CHAR','CLT'], USM:['USM'], RUTG:['RUTG'], PSU:['PSU'], ISU:['ISU'], OSU:['OSU'], PIT:['PIT','PITT'], JAC:['JAC','JAX'], WAS:['WAS','WSH'], LA:['LAR'], TEX:['TEX','UT'], IND:['IND','IU'], MD:['MD','MARY'], ULL:['ULL','UL'] };
+    const aliases = { JVST:['JVST','JXST'], MASS:['MASS','UMASS'], CONN:['CONN','UCONN'], NW:['NW','NU'], PITT:['PITT','PIT'], BSU:['BSU','BOIS'], SCAR:['SCAR','SC'], MIZZ:['MIZZ','MIZ'], OKLA:['OKLA','OU'], ALA:['ALA','BAMA'], MSST:['MSST'], TENN:['TENN'], ORE:['ORE'], TXAM:['TXAM','TAMU','TA&M'], BUFF:['BUFF'], CHAR:['CHAR','CLT'], USM:['USM'], RUTG:['RUTG'], PSU:['PSU'], ISU:['ISU'], OSU:['OSU'], PIT:['PIT','PITT'], JAC:['JAC','JAX'], WAS:['WAS','WSH'], LA:['LAR'], TEX:['TEX','UT'], IND:['IND','IU'], MD:['MD','MARY'], ULL:['ULL','UL'] };
     const abbrevs = key => aliases[key] || [key];
     const formatDate = date => { const parts = Object.fromEntries(new Intl.DateTimeFormat('en', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date).filter(p => p.type !== 'literal').map(p => [p.type, p.value])); return `${parts.year}${parts.month}${parts.day}`; };
     const scoreboardDates = () => ["20261201", "20261202", "20261203", "20261204", "20261205", "20261206", "20261207"];
