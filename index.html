@@ -242,7 +242,7 @@
       <h2 id="traps-title">Traps of the Week</h2>
       <p id="trap-season-record" class="award-detail" aria-live="polite">Season: 20–17–0 (wins–losses–pushes) · Since Week 2</p>
       <div id="traps-list"></div>
-      <p class="award-rules">Top 3 matchups by total picks. Cover status tracks the most-picked side at its listed spread; tied sides both display. Equal matchup totals are ordered alphabetically. A trap failing to cover counts as a win; a cover counts as a loss. Pushes count as losses. Season record counts final results since Week 2; matchups without a most-picked side are excluded. Week 1 is not included: original picks are needed.</p>
+      <p class="award-rules">Top 3 matchups by net picks: most-picked side minus the opposite side (4–3 scores 1; 2–0 scores 2). Cover status tracks the most-picked side at its listed spread; tied sides both display. Equal trap scores are ordered alphabetically. This ranking applies from Week 15; Weeks 2–14 retain their recorded traps. A trap failing to cover counts as a win; a cover counts as a loss. Pushes count as losses. Season record counts final results since Week 2; matchups without a most-picked side are excluded. Week 1 is not included: original picks are needed.</p>
     </section>
     </div>
     </div>
@@ -625,7 +625,10 @@
         const side = pick.team + ' ' + pick.spread;
         game.sides.set(side, (game.sides.get(side) || 0) + 1);
       }
-      return [...games.values()].sort((a, b) => b.total - a.total || a.matchup.localeCompare(b.matchup)).slice(0, 3);
+      return [...games.values()].map(game => {
+        const counts = [...game.sides.values()].sort((a, b) => b - a);
+        return { ...game, netPicks: counts[0] - (counts[1] || 0) };
+      }).sort((a, b) => b.netPicks - a.netPicks || a.matchup.localeCompare(b.matchup)).slice(0, 3);
     }
     function trapCoverStatus(item) {
       const status = item.querySelector('.status');
@@ -668,7 +671,7 @@
         const row = document.createElement('p');
         row.className = 'award-detail trap-game';
         const heading = document.createElement('strong');
-        heading.textContent = game.matchup + ' · ' + game.total + (game.total === 1 ? ' pick' : ' picks');
+        heading.textContent = game.matchup + ' · Trap score: ' + game.netPicks;
         const sides = document.createElement('span');
         sides.textContent = [...game.sides].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
           .map(([side, count]) => side + ': ' + count + (count === 1 ? ' player' : ' players')).join(' · ');
